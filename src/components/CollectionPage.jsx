@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import Navbar from './Navbar.jsx'
 import Footer from './Footer.jsx'
 
@@ -68,9 +68,14 @@ function WishlistBtn() {
 /* ── ProductCard ── */
 function ProductCard({ product, dark = false }) {
   const [inCart, setInCart] = useState(false)
+  const navigate = useNavigate()
+  const detailUrl = product.id ? `/product/${product.id}` : null
 
   return (
-    <div className={`group relative overflow-hidden transition-all duration-300 ${dark ? 'bg-[#1a0a05] border border-gold/15 rounded-xl hover:border-gold/35 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)] hover:-translate-y-1' : 'bg-white border border-gray-100 hover:shadow-lg'}`}>
+    <div
+      onClick={() => detailUrl && navigate(detailUrl)}
+      className={`group relative overflow-hidden transition-all duration-300 ${detailUrl ? 'cursor-pointer' : ''} ${dark ? 'bg-[#1a0a05] border border-gold/15 rounded-xl hover:border-gold/35 hover:shadow-[0_16px_40px_rgba(0,0,0,0.5)] hover:-translate-y-1' : 'bg-white border border-gray-100 hover:shadow-lg'}`}
+    >
       <div className={`relative overflow-hidden ${dark ? 'aspect-[4/5] bg-[#2a0d10]' : 'aspect-[3/4]'}`}>
         <CardSlider images={product.images} imagePosition={dark ? 'object-top' : 'object-center'} />
         <WishlistBtn />
@@ -86,7 +91,7 @@ function ProductCard({ product, dark = false }) {
           <p className={`font-lato font-medium ${dark ? 'text-xs text-gold' : 'text-sm text-gold'}`}>{product.price}</p>
         </div>
         <button
-          onClick={() => setInCart(v => !v)}
+          onClick={(e) => { e.stopPropagation(); setInCart(v => !v) }}
           className={`${dark ? 'w-[30px] h-[30px] rounded flex-shrink-0' : 'w-9 h-9'} border flex items-center justify-center transition-all ${dark ? (inCart ? 'bg-gold border-gold text-dark' : 'border-gold/35 text-gold hover:bg-gold hover:text-dark hover:border-gold') : (inCart ? 'bg-dark border-dark text-white' : 'border-dark text-dark hover:bg-dark hover:text-white')}`}
           aria-label="Add to cart"
         >

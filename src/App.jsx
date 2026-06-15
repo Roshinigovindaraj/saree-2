@@ -6,6 +6,7 @@ import SoftSilkPage from './pages/SoftSilkPage.jsx'
 import DesignerPage from './pages/DesignerPage.jsx'
 import CottonPage from './pages/CottonPage.jsx'
 import FestivalPage from './pages/FestivalPage.jsx'
+import ProductDetailPage from './pages/ProductDetailPage.jsx'
 
 export default function App() {
   return (
@@ -17,6 +18,7 @@ export default function App() {
       <Route path="/designer" element={<DesignerPage />} />
       <Route path="/cotton" element={<CottonPage />} />
       <Route path="/festival" element={<FestivalPage />} />
+      <Route path="/product/:id" element={<ProductDetailPage />} />
     </Routes>
   )
 }
