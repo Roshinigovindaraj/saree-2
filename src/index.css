@@ -3,97 +3,223 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    font-family: 'Lato', sans-serif;
-    color: #2A1005;
-    overflow-x: hidden;
-  }
-
-  img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  a {
-    text-decoration: none;
-    color: inherit;
-  }
-
-  ul {
-    list-style: none;
-  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Lato', sans-serif; color: #2A1005; overflow-x: hidden; }
+  img  { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a    { text-decoration: none; color: inherit; }
+  ul   { list-style: none; }
 }
 
 @layer components {
-  /* Navbar dropdown */
   .nav-dropdown:hover .nav-drop-menu,
   .nav-dropdown:focus-within .nav-drop-menu {
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
+    opacity: 1; visibility: visible; transform: translateY(0);
   }
-
-  /* Underline hover effect on nav links */
   .nav-link-item::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 1px;
-    background: #D4AF37;
-    transition: width 0.25s;
+    content: ''; position: absolute; bottom: 0; left: 0;
+    width: 0; height: 1px; background: #D4AF37; transition: width 0.25s;
   }
-  .nav-link-item:hover::after {
-    width: 100%;
-  }
-
-  /* Hamburger lines */
-  .hamburger-bar {
-    display: block;
-    width: 22px;
-    height: 2px;
-    background: #D4AF37;
-    transition: all 0.3s;
-  }
-
-  /* Scroll reveal */
-  .reveal {
-    opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.55s ease, transform 0.55s ease;
-  }
-  .reveal.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /* Carousel track */
-  .carousel-track {
-    display: flex;
-    gap: 14px;
-    transition: transform 0.4s ease;
-  }
-
-  /* Testi fade */
-  .testi-fade {
-    transition: opacity 0.4s ease, transform 0.4s ease;
-  }
+  .nav-link-item:hover::after { width: 100%; }
+  .hamburger-bar { display: block; width: 22px; height: 2px; background: #D4AF37; transition: all 0.3s; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.55s ease, transform 0.55s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .carousel-track { display: flex; gap: 14px; transition: transform 0.4s ease; }
+  .testi-fade { transition: opacity 0.4s ease, transform 0.4s ease; }
 }
 
-/* Font-family utilities */
-.font-cormorant {
-  font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+.font-cormorant { font-family: 'Cormorant Garamond', 'Playfair Display', Georgia, serif; }
+.font-great-vibes { font-family: 'Great Vibes', cursive; }
+.font-lato { font-family: 'Lato', sans-serif; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD SCROLL-REVEAL ENTRANCE
+══════════════════════════════════════════════════════ */
+.card-reveal { opacity: 0; will-change: opacity, transform; }
+.card-reveal.card-in {
+  animation-fill-mode: both;
+  animation-duration: 0.7s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
-.font-great-vibes {
-  font-family: 'Great Vibes', cursive;
-}
-.font-lato {
-  font-family: 'Lato', sans-serif;
-}
+.card-reveal.card-in.entr-fade-up     { animation-name: entrFadeUp; }
+.card-reveal.card-in.entr-zoom        { animation-name: entrZoom; animation-timing-function: cubic-bezier(0.34,1.4,0.64,1); }
+.card-reveal.card-in.entr-left        { animation-name: entrLeft; }
+.card-reveal.card-in.entr-right       { animation-name: entrRight; }
+.card-reveal.card-in.entr-flip        { animation-name: entrFlip; }
+.card-reveal.card-in.entr-rotate      { animation-name: entrRotate; }
+.card-reveal.card-in.entr-drop        { animation-name: entrDrop; }
+.card-reveal.card-in.entr-pop         { animation-name: entrPop; animation-timing-function: cubic-bezier(0.34,1.56,0.64,1); }
+
+@keyframes entrFadeUp { from { opacity:0; transform:translateY(48px); }         to { opacity:1; transform:translateY(0); } }
+@keyframes entrZoom   { from { opacity:0; transform:scale(0.75); }              to { opacity:1; transform:scale(1); } }
+@keyframes entrLeft   { from { opacity:0; transform:translateX(-60px); }        to { opacity:1; transform:translateX(0); } }
+@keyframes entrRight  { from { opacity:0; transform:translateX(60px); }         to { opacity:1; transform:translateX(0); } }
+@keyframes entrFlip   { from { opacity:0; transform:rotateX(35deg) translateY(20px); } to { opacity:1; transform:rotateX(0) translateY(0); } }
+@keyframes entrRotate { from { opacity:0; transform:rotate(-8deg) scale(0.88); } to { opacity:1; transform:rotate(0) scale(1); } }
+@keyframes entrDrop   { from { opacity:0; transform:translateY(-50px) scale(0.9); } to { opacity:1; transform:translateY(0) scale(1); } }
+@keyframes entrPop    { from { opacity:0; transform:scale(0.6); }               to { opacity:1; transform:scale(1); } }
+
+.sd-1 { animation-delay:0.05s; }
+.sd-2 { animation-delay:0.13s; }
+.sd-3 { animation-delay:0.21s; }
+.sd-4 { animation-delay:0.29s; }
+.sd-5 { animation-delay:0.37s; }
+.sd-6 { animation-delay:0.45s; }
+.sd-7 { animation-delay:0.53s; }
+.sd-8 { animation-delay:0.61s; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 1 — CLASSIC FADE  (rounded-xl, dark border)
+   Image: cross-fade
+══════════════════════════════════════════════════════ */
+.c1-img-enter { animation: c1FadeIn  0.55s ease forwards; }
+.c1-img-exit  { animation: c1FadeOut 0.45s ease forwards; }
+@keyframes c1FadeIn  { from{opacity:0;} to{opacity:1;} }
+@keyframes c1FadeOut { from{opacity:1;} to{opacity:0;} }
+
+.c1-card { transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease; }
+.c1-card:hover { transform: translateY(-8px); box-shadow: 0 24px 60px rgba(0,0,0,0.55); border-color: rgba(212,175,55,0.5) !important; }
+.c1-card:hover .c1-img-wrap img { transform: scale(1.06); }
+.c1-img-wrap img { transition: transform 0.6s ease; }
+/* shimmer sweep */
+.c1-card::after { content:''; position:absolute; inset:0; background:linear-gradient(105deg,transparent 38%,rgba(212,175,55,0.18) 50%,transparent 62%); transform:translateX(-110%); pointer-events:none; z-index:10; transition: transform 0s; }
+.c1-card:hover::after { transform:translateX(110%); transition: transform 0.65s ease; }
+/* gold border animated glow */
+.c1-card:hover { animation: c1Glow 1.4s ease-out forwards; }
+@keyframes c1Glow { 0%{box-shadow:0 24px 60px rgba(0,0,0,0.55), 0 0 0 0 rgba(212,175,55,0.55);} 60%{box-shadow:0 24px 60px rgba(0,0,0,0.55), 0 0 0 12px rgba(212,175,55,0);} 100%{box-shadow:0 24px 60px rgba(0,0,0,0.55);} }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 2 — ZOOM REVEAL  (sharp corners, gold top line)
+   Image: zoom-in
+══════════════════════════════════════════════════════ */
+.c2-img-enter { animation: c2ZoomIn  0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.c2-img-exit  { animation: c2FadeOut 0.4s ease forwards; }
+@keyframes c2ZoomIn  { from{opacity:0;transform:scale(1.2);} to{opacity:1;transform:scale(1);} }
+@keyframes c2FadeOut { from{opacity:1;} to{opacity:0;} }
+
+.c2-card { transition: transform 0.4s cubic-bezier(0.22,1,0.36,1); }
+.c2-card::before { content:''; position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,transparent,#D4AF37,transparent); transform:scaleX(0); transition:transform 0.4s ease; z-index:20; }
+.c2-card:hover::before { transform:scaleX(1); }
+.c2-card:hover { transform: translateY(-10px) scale(1.015); box-shadow: 0 28px 64px rgba(0,0,0,0.65); }
+.c2-card:hover .c2-overlay { opacity:1; }
+.c2-overlay { opacity:0; transition:opacity 0.35s ease; }
+/* zoom pulse on hover */
+.c2-card:hover .c2-img-wrap img { animation: c2KenBurns 4s ease forwards; }
+@keyframes c2KenBurns { from{transform:scale(1);} to{transform:scale(1.1) translate(2%,1%);} }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 3 — SLIDE TRANSITION  (pill badge, tilt on hover)
+   Image: slide left/right
+══════════════════════════════════════════════════════ */
+.c3-img-enter { animation: c3SlideIn  0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+.c3-img-exit  { animation: c3SlideOut 0.5s cubic-bezier(0.22,1,0.36,1) forwards; }
+@keyframes c3SlideIn  { from{opacity:0;transform:translateX(50px);} to{opacity:1;transform:translateX(0);} }
+@keyframes c3SlideOut { from{opacity:1;transform:translateX(0);}     to{opacity:0;transform:translateX(-50px);} }
+
+.c3-card { transition: transform 0.4s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.4s ease; }
+.c3-card:hover { transform: perspective(800px) rotateY(-4deg) translateY(-6px); box-shadow: 12px 28px 60px rgba(0,0,0,0.6); }
+/* bottom colour sweep */
+.c3-card::after { content:''; position:absolute; inset:0; background:linear-gradient(0deg,rgba(212,175,55,0.12) 0%,transparent 40%); opacity:0; pointer-events:none; transition:opacity 0.4s ease; z-index:1; }
+.c3-card:hover::after { opacity:1; }
+.c3-card:hover .c3-info { background: rgba(10,3,2,0.98); }
+.c3-info { transition: background 0.35s ease; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 4 — SLIDE-UP TRANSITION  (overlay info on hover)
+   Image: slide up
+══════════════════════════════════════════════════════ */
+.c4-img-enter { animation: c4UpIn  0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+.c4-img-exit  { animation: c4UpOut 0.45s ease forwards; }
+@keyframes c4UpIn  { from{opacity:0;transform:translateY(35px);} to{opacity:1;transform:translateY(0);} }
+@keyframes c4UpOut { from{opacity:1;transform:translateY(0);}    to{opacity:0;transform:translateY(-25px);} }
+
+.c4-card { transition: box-shadow 0.4s ease; }
+.c4-card:hover { box-shadow: 0 20px 55px rgba(0,0,0,0.65); }
+/* full overlay slides up */
+.c4-hover-panel { transform:translateY(100%); transition:transform 0.45s cubic-bezier(0.22,1,0.36,1); }
+.c4-card:hover .c4-hover-panel { transform:translateY(0); }
+/* image parallax-like scale */
+.c4-card:hover .c4-img-wrap img { transform:scale(1.08) translateY(-3%); transition:transform 0.7s ease; }
+.c4-img-wrap img { transition:transform 0.7s ease; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 5 — FLIP TRANSITION  (diagonal corner ribbon)
+   Image: 3D flip
+══════════════════════════════════════════════════════ */
+.c5-img-enter { animation: c5FlipIn  0.6s cubic-bezier(0.22,1,0.36,1) forwards; }
+.c5-img-exit  { animation: c5FlipOut 0.45s ease forwards; }
+@keyframes c5FlipIn  { from{opacity:0;transform:rotateY(28deg) scale(0.94);} to{opacity:1;transform:rotateY(0) scale(1);} }
+@keyframes c5FlipOut { from{opacity:1;transform:rotateY(0) scale(1);}        to{opacity:0;transform:rotateY(-28deg) scale(0.94);} }
+
+.c5-card { transition: transform 0.45s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease; }
+.c5-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 26px 58px rgba(0,0,0,0.6); border-color: rgba(212,175,55,0.45) !important; }
+/* corner ribbon */
+.c5-ribbon { position:absolute; top:14px; right:-18px; width:80px; transform:rotate(45deg); background:#D4AF37; text-align:center; font-size:8px; letter-spacing:1.5px; text-transform:uppercase; color:#1C0A05; font-weight:700; padding:3px 0; z-index:20; box-shadow:0 2px 8px rgba(0,0,0,0.3); }
+/* price tag pop */
+.c5-card:hover .c5-price { transform:translateY(-4px) scale(1.05); }
+.c5-price { transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1); }
+/* glow border */
+.c5-card:hover { outline:1px solid rgba(212,175,55,0.4); outline-offset:2px; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 6 — KEN BURNS  (horizontal layout, side info)
+   Image: slow pan-zoom
+══════════════════════════════════════════════════════ */
+.c6-img-enter { animation: c6KenIn 0.75s ease forwards; }
+.c6-img-exit  { animation: c6FadeOut 0.5s ease forwards; }
+@keyframes c6KenIn  { from{opacity:0;transform:scale(1.14) translateX(10px);} to{opacity:1;transform:scale(1) translateX(0);} }
+@keyframes c6FadeOut{ from{opacity:1;} to{opacity:0;} }
+/* continuous ken-burns on current image while card hovered */
+.c6-card:hover .c6-cur-img { animation: c6KenLoop 6s ease-in-out infinite alternate; }
+@keyframes c6KenLoop { from{transform:scale(1) translate(0,0);} to{transform:scale(1.08) translate(-2%,-1%);} }
+
+.c6-card { transition: transform 0.4s ease, box-shadow 0.4s ease; }
+.c6-card:hover { transform: translateY(-7px); box-shadow: 0 22px 54px rgba(0,0,0,0.6); }
+/* left gold bar slides in */
+.c6-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:linear-gradient(180deg,#D4AF37,#F0C04A,#D4AF37); transform:scaleY(0); transform-origin:bottom; transition:transform 0.4s ease; z-index:20; border-radius:2px; }
+.c6-card:hover::before { transform:scaleY(1); }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 7 — ROTATE ENTRANCE  (square aspect, bold number)
+   Image: fade with slight rotate
+══════════════════════════════════════════════════════ */
+.c7-img-enter { animation: c7RotIn  0.55s cubic-bezier(0.22,1,0.36,1) forwards; }
+.c7-img-exit  { animation: c7RotOut 0.4s ease forwards; }
+@keyframes c7RotIn  { from{opacity:0;transform:rotate(-5deg) scale(0.95);} to{opacity:1;transform:rotate(0) scale(1);} }
+@keyframes c7RotOut { from{opacity:1;transform:rotate(0) scale(1);}         to{opacity:0;transform:rotate(5deg) scale(0.95);} }
+
+.c7-card { transition: transform 0.4s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.4s ease; }
+.c7-card:hover { transform: rotate(-1deg) translateY(-7px) scale(1.02); box-shadow: -6px 20px 50px rgba(0,0,0,0.6); }
+/* bold number watermark zoom */
+.c7-card:hover .c7-num { transform: scale(1.15) translateX(-4px); opacity: 0.2; }
+.c7-num { transition: transform 0.4s ease, opacity 0.4s ease; }
+/* bottom gold line extends */
+.c7-card::after { content:''; position:absolute; bottom:0; left:0; height:2px; width:0; background:linear-gradient(90deg,#D4AF37,#F0C04A); transition:width 0.45s ease; z-index:20; }
+.c7-card:hover::after { width:100%; }
+
+
+/* ══════════════════════════════════════════════════════
+   CARD 8 — POP / SPRING  (portrait with full image bg info)
+   Image: zoom-out pop
+══════════════════════════════════════════════════════ */
+.c8-img-enter { animation: c8PopIn  0.55s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.c8-img-exit  { animation: c8PopOut 0.4s ease forwards; }
+@keyframes c8PopIn  { from{opacity:0;transform:scale(1.25);} to{opacity:1;transform:scale(1);} }
+@keyframes c8PopOut { from{opacity:1;transform:scale(1);}    to{opacity:0;transform:scale(0.88);} }
+
+.c8-card { transition: transform 0.45s cubic-bezier(0.34,1.3,0.64,1), box-shadow 0.4s ease; }
+.c8-card:hover { transform: translateY(-10px) scale(1.03); box-shadow: 0 30px 70px rgba(0,0,0,0.7); }
+/* pulsing ring */
+.c8-card:hover { animation: c8Ring 1.3s ease-out forwards; }
+@keyframes c8Ring { 0%{box-shadow:0 30px 70px rgba(0,0,0,0.7), 0 0 0 0 rgba(212,175,55,0.6);} 70%{box-shadow:0 30px 70px rgba(0,0,0,0.7), 0 0 0 14px rgba(212,175,55,0);} 100%{box-shadow:0 30px 70px rgba(0,0,0,0.7);} }
+/* info bar always visible at bottom as full overlay */
+.c8-info-bar { transition: background 0.35s ease, padding 0.35s ease; }
+.c8-card:hover .c8-info-bar { background:rgba(10,3,2,0.96) !important; padding-top:14px !important; padding-bottom:14px !important; }
+
