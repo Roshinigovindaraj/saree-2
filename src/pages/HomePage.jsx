@@ -105,6 +105,18 @@ function WishlistBtn({ className = '' }) {
 }
 
 export default function HomePage() {
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search)
+    const id = window.location.hash ? window.location.hash.slice(1) : params.get('scroll')
+    if (!id) return
+    const timers = [80, 450, 950].map((delay) => (
+      window.setTimeout(() => {
+        document.getElementById(id)?.scrollIntoView({ behavior: 'auto' })
+      }, delay)
+    ))
+    return () => timers.forEach(window.clearTimeout)
+  }, [])
+
   /* Carousel */
   const [carouselIdx, setCarouselIdx] = useState(0)
   const trackRef = useRef(null)
@@ -119,12 +131,33 @@ export default function HomePage() {
 
   const maxIdx = Math.max(0, featuredItems.length - getVisible())
 
-  const prev = () => setCarouselIdx(i => Math.max(0, i - 1))
-  const next = () => setCarouselIdx(i => Math.min(maxIdx, i + 1))
+  const scrollMobileCarousel = (direction) => {
+    const track = trackRef.current
+    if (!track) return false
+    if (window.innerWidth > 600) return false
+    const card = track.querySelector('.hp-card')
+    if (!card) return false
+    const gap = parseInt(getComputedStyle(track).gap) || 14
+    track.scrollBy({ left: direction * (card.offsetWidth + gap), behavior: 'smooth' })
+    return true
+  }
+
+  const prev = () => {
+    if (scrollMobileCarousel(-1)) return
+    setCarouselIdx(i => Math.max(0, i - 1))
+  }
+  const next = () => {
+    if (scrollMobileCarousel(1)) return
+    setCarouselIdx(i => Math.min(maxIdx, i + 1))
+  }
 
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
+    if (window.innerWidth <= 600) {
+      track.style.transform = 'none'
+      return
+    }
     const cards = track.querySelectorAll('.hp-card')
     if (!cards.length) return
     const style = getComputedStyle(track)
@@ -194,7 +227,8 @@ export default function HomePage() {
             <span className="eyebrow-line" />
           </p>
           <h1 className="hero-title">
-            Where Tamil Tradition<br />Meets Timeless
+            <span className="hero-title-desktop">Where Tamil Tradition<br />Meets Timeless</span>
+            <span className="hero-title-mobile">Where Tamil<br />Tradition Meets<br />Timeless</span>
           </h1>
           <h2 className="hero-script">Elegance</h2>
           <p className="hero-desc">
@@ -218,6 +252,9 @@ export default function HomePage() {
               <span className="play-icon">▶</span> VISIT BOUTIQUE
             </a>
           </div>
+        </div>
+        <div className="hero-mobile-divider" aria-hidden="true">
+          <span />
         </div>
       </section>
 

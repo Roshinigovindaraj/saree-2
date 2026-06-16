@@ -18,7 +18,7 @@ const allProducts = [
     reviewCount: 42,
     bought: '50+ bought in past month',
     inStock: true,
-    images: ['/images/sareer-1.png', '/images/saree-2.png', '/images/saree-3.png'],
+    images: ['/images/red-pose1.png', '/images/red-pose2.png', '/images/red-pose3.png'],
     colors: ['#7B1C1C', '#1C3D7B', '#1C6B3A'],
     description: [
       'Fabric: Pure Kanchipuram Silk; Blouse Fabric: Soft Silk. Work: Zari Woven Jacquard Stylish Sari.',
@@ -59,7 +59,7 @@ const allProducts = [
     reviewCount: 35,
     bought: '30+ bought in past month',
     inStock: true,
-    images: ['/images/saree-2.png', '/images/saree-4.png', '/images/m-saree1.png'],
+    images: ['/images/sec-pose1.png', '/images/sec-pose2.png', '/images/sec-pose5.png'],
     colors: ['#8B1A1A', '#4A1A5E'],
     description: [
       'Fabric: Pure Silk with heavy gold zari border. Blouse Fabric: Matching silk blouse.',
@@ -100,7 +100,7 @@ const allProducts = [
     reviewCount: 58,
     bought: '20+ bought in past month',
     inStock: true,
-    images: ['/images/saree-3.png', '/images/m-saree2.png', '/images/m-saree3.png'],
+    images: ['/images/3-pose1.png', '/images/3-pose2.png', '/images/3-pose4.png'],
     colors: ['#1A5E3A', '#8B1A1A'],
     description: [
       'Fabric: Pure Heritage Silk with peacock motif woven in gold zari.',
@@ -141,7 +141,7 @@ const allProducts = [
     reviewCount: 29,
     bought: '15+ bought in past month',
     inStock: true,
-    images: ['/images/saree-4.png', '/images/m-saree4.png', '/images/saree-6.png'],
+    images: ['/images/4-pose2.png', '/images/4-pose1.png', '/images/4-pose4.png'],
     colors: ['#C8A200', '#8B1A1A'],
     description: [
       'Fabric: Pure Silk with auspicious muhurtham motifs in gold zari.',
@@ -182,7 +182,7 @@ const allProducts = [
     reviewCount: 67,
     bought: '40+ bought in past month',
     inStock: true,
-    images: ['/images/saree-5.png', '/images/sareer-1.png', '/images/saree-2.png'],
+    images: ['/images/red-pose1.png', '/images/red-pose2.png', '/images/red-pose3.png'],
     colors: ['#8B1A1A', '#C8A200', '#1A3A5E'],
     description: [
       'Fabric: Premium Kanchipuram Silk with dense temple motifs in pure gold zari.',
@@ -222,7 +222,7 @@ const allProducts = [
     rating: 4.5,
     reviewCount: 21,
     inStock: true,
-    images: ['/images/saree-6.png', '/images/m-saree5.png', '/images/saree-3.png'],
+    images: ['/images/sec-pose1.png', '/images/sec-pose2.png', '/images/sec-pose5.png'],
     colors: ['#8B0000', '#C8A200'],
     description: [
       'Fabric: Pure Silk in auspicious deep red with gold zari border.',

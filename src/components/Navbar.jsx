@@ -28,6 +28,10 @@ export default function Navbar() {
     setMobDropOpen(false)
   }, [location])
 
+  useEffect(() => {
+    if (mobileOpen) setMobDropOpen(true)
+  }, [mobileOpen])
+
   const scrollTo = (id) => {
     if (location.pathname !== '/') {
       window.location.href = `/#${id}`
@@ -43,17 +47,17 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 border-b border-gold/25 backdrop-blur-md transition-colors duration-300 ${
+      className={`site-header fixed top-0 left-0 right-0 z-50 border-b border-gold/25 backdrop-blur-md transition-colors duration-300 ${
         scrolled ? 'bg-dark' : 'bg-dark/96'
       }`}
     >
       <div className="max-w-[1280px] mx-auto px-6 h-[68px] flex items-center gap-8">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 flex-shrink-0 no-underline">
-          <span className="text-[26px] text-gold leading-none">❋</span>
+        <Link to="/" className="brand-lockup flex items-center gap-2.5 flex-shrink-0 no-underline">
+          
           <div className="flex flex-col leading-tight">
-            <span className="font-cormorant text-xl font-semibold tracking-[4px] text-white">Arulmathi</span>
-            <span className="font-lato text-[7px] tracking-[2.5px] text-gold uppercase">THE SAREE BOUTIQUE</span>
+            <span className="brand-name font-cormorant text-xl font-semibold tracking-[4px] text-white">Arulmathi</span>
+            <span className="brand-sub font-lato text-[7px] tracking-[2.5px] text-gold uppercase">THE SAREE BOUTIQUE</span>
           </div>
         </Link>
 
@@ -147,7 +151,7 @@ export default function Navbar() {
 
         {/* Hamburger */}
         <button
-          className="lg:hidden ml-auto flex flex-col gap-[5px] p-2"
+          className="mobile-menu-toggle lg:hidden ml-auto flex flex-col gap-[5px] p-2"
           onClick={() => setMobileOpen((v) => !v)}
           aria-label="Toggle menu"
         >
@@ -163,7 +167,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       <div
-        className={`lg:hidden bg-dark/98 border-t border-gold/20 overflow-hidden transition-all duration-300 ${
+        className={`mobile-nav-panel lg:hidden bg-dark/98 border-t border-gold/20 overflow-hidden transition-all duration-300 ${
           mobileOpen ? 'max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
