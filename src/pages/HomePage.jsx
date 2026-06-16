@@ -223,7 +223,7 @@ export default function HomePage() {
         <div className="hero-content">
           <p className="hero-eyebrow">
             <span className="eyebrow-line" />
-            WOVEN WITH HERITAGE, STYLED FOR YOU
+            WOVEN WITH HERITAGE,<br className="eyebrow-break" /> STYLED FOR YOU
             <span className="eyebrow-line" />
           </p>
           <h1 className="hero-title">
