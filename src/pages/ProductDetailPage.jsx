@@ -425,6 +425,9 @@ export default function ProductDetailPage() {
   const related = allProducts.filter(p => p.id !== product.id && p.collection === product.collection).slice(0, 4)
 
   const [activeImg, setActiveImg] = useState(0)
+  const [isZoomed, setIsZoomed] = useState(false)
+  const [isHoverZooming, setIsHoverZooming] = useState(false)
+  const [zoomPosition, setZoomPosition] = useState({ x: 50, y: 18 })
   const [qty, setQty] = useState(1)
   const [inCart, setInCart] = useState(false)
   const [inWishlist, setInWishlist] = useState(false)
@@ -433,6 +436,32 @@ export default function ProductDetailPage() {
   const [pincodeChecked, setPincodeChecked] = useState(false)
 
   const discount = Math.round(((product.mrp - product.price) / product.mrp) * 100)
+
+  const selectImage = (index, keepZoomOpen = false) => {
+    setActiveImg(index)
+    setIsHoverZooming(false)
+    if (!keepZoomOpen) setIsZoomed(false)
+  }
+
+  const showPrevImage = (keepZoomOpen = false) => {
+    selectImage((activeImg - 1 + product.images.length) % product.images.length, keepZoomOpen)
+  }
+
+  const showNextImage = (keepZoomOpen = false) => {
+    selectImage((activeImg + 1) % product.images.length, keepZoomOpen)
+  }
+
+  const handleImageZoomMove = (event) => {
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const x = ((event.clientX - bounds.left) / bounds.width) * 100
+    const y = ((event.clientY - bounds.top) / bounds.height) * 100
+
+    setZoomPosition({
+      x: Math.max(0, Math.min(100, x)),
+      y: Math.max(0, Math.min(100, y)),
+    })
+    setIsHoverZooming(true)
+  }
 
   return (
     <>
@@ -462,7 +491,7 @@ export default function ProductDetailPage() {
                   {product.images.map((img, i) => (
                     <button
                       key={i}
-                      onClick={() => setActiveImg(i)}
+                      onClick={() => selectImage(i)}
                       className={`w-[52px] h-[64px] rounded overflow-hidden border-2 transition-all ${
                         i === activeImg ? 'border-gold' : 'border-gold/20 hover:border-gold/50'
                       }`}
@@ -473,20 +502,59 @@ export default function ProductDetailPage() {
                 </div>
 
                 {/* Main Image */}
-                <div className="relative flex-1 aspect-[3/4] rounded-xl overflow-hidden bg-[#1a0a05] border border-gold/15">
+                <div
+                  className="group relative flex-1 aspect-[3/4] rounded-xl overflow-hidden bg-[#1a0a05] border border-gold/15 cursor-zoom-in"
+                  onMouseMove={handleImageZoomMove}
+                  onMouseEnter={handleImageZoomMove}
+                  onMouseLeave={() => setIsHoverZooming(false)}
+                  onClick={() => setIsZoomed(true)}
+                >
                   {product.badge && (
-                    <span className="absolute top-3 left-3 z-10 bg-gold text-dark font-lato text-[9px] tracking-[2px] uppercase px-2.5 py-1 font-bold">
+                    <span className="absolute top-3 left-3 z-20 bg-gold text-dark font-lato text-[9px] tracking-[2px] uppercase px-2.5 py-1 font-bold">
                       {product.badge}
                     </span>
                   )}
                   <img
                     src={product.images[activeImg]}
                     alt={product.name}
-                    className="w-full h-full object-cover object-top"
+                    className={`w-full h-full object-cover object-top transition-transform duration-300 ${
+                      isHoverZooming ? 'scale-[1.015]' : 'group-hover:scale-[1.02]'
+                    }`}
                   />
+                  <div
+                    className={`absolute inset-0 z-10 hidden lg:block pointer-events-none bg-no-repeat transition-opacity duration-150 ${
+                      isHoverZooming ? 'opacity-100' : 'opacity-0'
+                    }`}
+                    style={{
+                      backgroundImage: `url(${product.images[activeImg]})`,
+                      backgroundSize: '245%',
+                      backgroundPosition: `${zoomPosition.x}% ${zoomPosition.y}%`,
+                    }}
+                    aria-hidden="true"
+                  />
+                  <button
+                    type="button"
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      setIsZoomed(true)
+                    }}
+                    className="absolute top-3 right-3 z-20 w-10 h-10 rounded-full border border-white/15 bg-dark/80 text-white flex items-center justify-center hover:bg-gold hover:text-dark hover:border-gold transition-colors shadow-[0_6px_18px_rgba(0,0,0,0.35)]"
+                    aria-label="Zoom in product image"
+                    title="Zoom in"
+                  >
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                      <circle cx="11" cy="11" r="7" />
+                      <path d="m20 20-3.5-3.5" />
+                      <path d="M8 11h6" />
+                      <path d="M11 8v6" />
+                    </svg>
+                  </button>
                   {/* Nav arrows */}
                   <button
-                    onClick={() => setActiveImg(i => (i - 1 + product.images.length) % product.images.length)}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      showPrevImage()
+                    }}
                     className="absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-dark/70 rounded-full flex items-center justify-center hover:bg-dark transition-colors"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
@@ -494,7 +562,10 @@ export default function ProductDetailPage() {
                     </svg>
                   </button>
                   <button
-                    onClick={() => setActiveImg(i => (i + 1) % product.images.length)}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      showNextImage()
+                    }}
                     className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 bg-dark/70 rounded-full flex items-center justify-center hover:bg-dark transition-colors"
                   >
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2.5">
@@ -793,6 +864,89 @@ export default function ProductDetailPage() {
         )}
       </div>
 
+      {isZoomed && (
+        <div
+          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Zoomed product image"
+          onClick={() => setIsZoomed(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setIsZoomed(false)}
+            className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-gold hover:text-dark hover:border-gold transition-colors"
+            aria-label="Close zoomed image"
+            title="Close"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation()
+              showPrevImage(true)
+            }}
+            className="absolute left-4 top-1/2 z-10 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-gold hover:text-dark hover:border-gold transition-colors"
+            aria-label="Previous product image"
+            title="Previous"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="15 18 9 12 15 6" />
+            </svg>
+          </button>
+
+          <div
+            className="w-full h-full px-16 py-14 flex items-center justify-center"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              src={product.images[activeImg]}
+              alt={`${product.name} zoomed view`}
+              className="max-w-full max-h-full object-contain rounded-lg shadow-[0_18px_60px_rgba(0,0,0,0.55)]"
+            />
+          </div>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation()
+              showNextImage(true)
+            }}
+            className="absolute right-4 top-1/2 z-10 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 text-white border border-white/20 flex items-center justify-center hover:bg-gold hover:text-dark hover:border-gold transition-colors"
+            aria-label="Next product image"
+            title="Next"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
+          </button>
+
+          <div
+            className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 rounded-full bg-black/45 border border-white/15 px-3 py-2"
+            onClick={(event) => event.stopPropagation()}
+          >
+            {product.images.map((img, i) => (
+              <button
+                key={i}
+                type="button"
+                onClick={() => selectImage(i, true)}
+                className={`w-12 h-14 rounded overflow-hidden border-2 transition-colors ${
+                  i === activeImg ? 'border-gold' : 'border-white/25 hover:border-gold/70'
+                }`}
+                aria-label={`Show zoomed product image ${i + 1}`}
+              >
+                <img src={img} alt="" className="w-full h-full object-cover object-top" />
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       <Footer />
     </>
   )
@@ -800,3 +954,7 @@ export default function ProductDetailPage() {
 
 /* ─── Export product data for use in CollectionPage ─── */
 export { allProducts }
+
+
+
+
