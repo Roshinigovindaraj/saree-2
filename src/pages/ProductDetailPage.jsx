@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useParams, useLocation } from 'react-router-dom'
 import Navbar from '../components/Navbar.jsx'
 import Footer from '../components/Footer.jsx'
@@ -423,6 +423,11 @@ export default function ProductDetailPage() {
   const { id } = useParams()
   const product = allProducts.find(p => p.id === id) || allProducts[0]
   const related = allProducts.filter(p => p.id !== product.id && p.collection === product.collection).slice(0, 4)
+
+  // Scroll to top when product changes
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
 
   const [activeImg, setActiveImg] = useState(0)
   const [isZoomed, setIsZoomed] = useState(false)
