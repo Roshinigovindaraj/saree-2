@@ -26,6 +26,7 @@ export default function FestivalPage() {
       heroImage="/images/fest-hero.png"
       eyebrow="CELEBRATORY WEAVES FOR EVERY OCCASION"
       breadcrumb="Festival Collections"
+      variant="bridal"
       filters={filters}
       products={products}
     />

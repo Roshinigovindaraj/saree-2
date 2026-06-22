@@ -26,6 +26,7 @@ export default function DesignerPage() {
       heroImage="/images/designer-hero.png"
       eyebrow="CONTEMPORARY STYLES FOR THE MODERN WOMAN"
       breadcrumb="Designer Sarees"
+      variant="bridal"
       filters={filters}
       products={products}
     />

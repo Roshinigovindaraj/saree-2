@@ -26,6 +26,7 @@ export default function CottonPage() {
       heroImage="/images/cotton-hero.png"
       eyebrow="COMFORTABLE, BREATHABLE & EVERYDAY ELEGANCE"
       breadcrumb="Cotton Sarees"
+      variant="bridal"
       filters={filters}
       products={products}
     />

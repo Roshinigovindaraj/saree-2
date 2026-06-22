@@ -563,9 +563,13 @@ function Card8({ product, idx }) {
 ══════════════════════════════════════════════════════ */
 const CARD_COMPONENTS = [Card1, Card2, Card3, Card4, Card5, Card6, Card7, Card8]
 
-function ProductCard({ product, cardIndex }) {
+function BuyNow({ product }) {
+  return <Link to={`/product/${product.id}`} className="collection-buy-now">Buy Now</Link>
+}
+
+function ProductCard({ product, cardIndex, showBuyNow = false }) {
   const Component = CARD_COMPONENTS[cardIndex % CARD_COMPONENTS.length]
-  return <Component product={product} idx={cardIndex} />
+  return <div className="min-w-0"><Component product={product} idx={cardIndex} />{showBuyNow && product.id && <BuyNow product={product} />}</div>
 }
 
 /* ══════════════════════════════════════════════════════
@@ -574,7 +578,7 @@ function ProductCard({ product, cardIndex }) {
 export default function CollectionPage({
   title, scriptTitle, heroImage,
   heroBg = 'bg-maroon', eyebrow, breadcrumb,
-  filters = [], products = [], variant = 'default',
+  filters = [], products = [], variant = 'default', heroDescription = '',
 }) {
   const [activeFilter, setActiveFilter] = useState('all')
   const [sortBy, setSortBy]             = useState('featured')
@@ -618,7 +622,7 @@ export default function CollectionPage({
           <h2 className={`font-great-vibes leading-none mb-6 ${isBridal ? 'text-[clamp(56px,8vw,100px)] text-gold-lt' : 'text-[clamp(44px,6vw,88px)] text-gold'}`}>{scriptTitle}</h2>
           {isBridal && (
             <p className="font-lato text-[13.5px] font-light text-white/75 leading-[1.75] mb-8 max-w-[520px]">
-              Discover bridal silk sarees woven for sacred beginnings, radiant ceremonies, and heirloom memories.
+              {heroDescription || 'Discover timeless pure silk sarees woven for radiant celebrations and heirloom memories.'}
             </p>
           )}
           <a href="#collection-grid"
@@ -682,7 +686,7 @@ export default function CollectionPage({
             ? 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4'
             : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'}`}>
             {sorted.map((product, i) => (
-              <ProductCard key={product.id || i} product={product} cardIndex={i} />
+              <ProductCard key={product.id || i} product={product} cardIndex={i} showBuyNow={isBridal} />
             ))}
           </div>
 

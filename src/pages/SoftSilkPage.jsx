@@ -26,6 +26,7 @@ export default function SoftSilkPage() {
       heroImage="/images/soft-hero.png"
       eyebrow="LIGHT, ELEGANT & EFFORTLESSLY BEAUTIFUL"
       breadcrumb="Soft Silk Collections"
+      variant="bridal"
       filters={filters}
       products={products}
     />

@@ -31,6 +31,11 @@
 .font-great-vibes { font-family: 'Great Vibes', cursive; }
 .font-lato { font-family: 'Lato', sans-serif; }
 
+.collection-buy-now {
+  @apply mt-2.5 w-full min-h-10 flex items-center justify-center rounded bg-gold text-dark font-lato text-[10px] font-bold uppercase tracking-widest transition-all;
+}
+.collection-buy-now:hover { @apply bg-gold-lt -translate-y-0.5; }
+
 
 /* ══════════════════════════════════════════════════════
    CARD SCROLL-REVEAL ENTRANCE

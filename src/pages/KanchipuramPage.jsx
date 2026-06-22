@@ -8,7 +8,7 @@ const filters = [
 ]
 
 const products = [
-  { name: 'Classic Kanchipuram Pure Silk', price: '₹ 18,400', category: 'pure-silk', badge: 'NEW', images: ['/images/saree-2.png', '/images/sareer-1.png', '/images/saree-3.png'] },
+  { id: 'classic-kanchipuram-pure-silk', name: 'Classic Kanchipuram Pure Silk', price: '₹ 18,400', category: 'pure-silk', badge: 'NEW', images: ['/images/saree-2.png', '/images/sareer-1.png', '/images/saree-3.png'] },
   { name: 'Peacock Zari Kanchipuram', price: '₹ 22,000', category: 'zari-border', images: ['/images/saree-3.png', '/images/m-saree1.png', '/images/saree-4.png'] },
   { name: 'Temple Design Kanchi Silk', price: '₹ 24,500', category: 'temple-design', images: ['/images/saree-4.png', '/images/saree-2.png', '/images/m-saree2.png'] },
   { name: 'Contrast Border Kanchi Silk', price: '₹ 15,900', category: 'contrast-border', images: ['/images/saree-5.png', '/images/saree-6.png', '/images/sareer-1.png'] },
@@ -28,6 +28,7 @@ export default function KanchipuramPage() {
       breadcrumb="Kanchipuram Sarees"
       filters={filters}
       products={products}
+      variant="bridal"
     />
   )
 }
